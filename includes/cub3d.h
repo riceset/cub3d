@@ -16,7 +16,7 @@
 # include "../libraries/ft_printf/ft_printf.h"
 # include "../libraries/get_next_line/get_next_line.h"
 # include "../libraries/libft/libft.h"
-# include "../libraries/mlx/mlx.h"
+# include "../libraries/mlx-macos/mlx.h"
 # include <math.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -176,7 +176,7 @@ float					cast_ray(t_data *data, double angle);
 void					flood_fill(int **map, t_int_point point, t_data *data,
 							int *status);
 void					update_graphics(t_data *data);
-void					start_game(t_data *data);
+int						start_game(t_data *data);
 int						validate_map(t_data *data);
 t_texture				*load_texture_from_bmp(const char *file_path);
 int						bytes_to_int(unsigned char *bytes, int num_bytes);

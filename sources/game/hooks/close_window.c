@@ -14,6 +14,8 @@
 
 int	close_window(void *param)
 {
-	(void)param;
-	exit(EXIT_SUCCESS);
+	t_data	*data;
+
+	data = param;
+	return (mlx_loop_end(data->img.mlx));
 }

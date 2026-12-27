@@ -19,6 +19,7 @@ int	get_texture_color(t_texture *texture, int x, int y)
 	unsigned char	green;
 	unsigned char	red;
 
+	x = ((x % texture->width) + texture->width) % texture->width;
 	offset = (y * texture->width + x) * 3;
 	blue = texture->data[offset];
 	green = texture->data[offset + 1];

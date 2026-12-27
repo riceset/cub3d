@@ -12,20 +12,43 @@
 
 #include "cub3d.h"
 
-void	start_game(t_data *data)
+static int	on_key(int keycode, void *param)
 {
+	return (key_press(keycode, param));
+}
+
+static int	cleanup_graphics(t_mlx *img, int status)
+{
+	mlx_destroy_image(img->mlx, img->img);
+	mlx_destroy_window(img->mlx, img->mlx_win);
+	mlx_destroy_display(img->mlx);
+	if (status != SUCCESS)
+		fprintf(stderr, "Unable to initialize or display graphics.\n");
+	return (status);
+}
+
+int	start_game(t_data *data)
+{
+	int	status;
+
 	data->img.mlx = mlx_init();
+	if (!data->img.mlx)
+		return (ERROR);
 	data->img.mlx_win = mlx_new_window(data->img.mlx, WIDTH, HEIGHT, "Cub3D");
 	data->img.img = mlx_new_image(data->img.mlx, WIDTH, HEIGHT);
+	if (!data->img.mlx_win || !data->img.img)
+		return (cleanup_graphics(&data->img, ERROR));
 	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,
 			&data->img.line_length, &data->img.endian);
 	render_wall(data, &data->img);
 	draw_minimap(data, data->img);
-	mlx_put_image_to_window(data->img.mlx, data->img.mlx_win, data->img.img, 0,
-		0);
-	mlx_hook(data->img.mlx_win, ON_KEYDOWN, KEY_PRESS_MASK, key_press, data);
-	mlx_hook(data->img.mlx_win, ON_DESTROY, NO_EVENT_MASK, close_window, data);
-	mlx_loop(data->img.mlx);
-	mlx_destroy_image(data->img.mlx, data->img.img);
-	mlx_destroy_window(data->img.mlx, data->img.mlx_win);
+	status = mlx_put_image_to_window(data->img.mlx, data->img.mlx_win,
+			data->img.img, 0, 0);
+	if (status == SUCCESS)
+	{
+		mlx_key_hook(data->img.mlx_win, on_key, data);
+		mlx_close_hook(data->img.mlx_win, close_window, data);
+		status = mlx_loop(data->img.mlx);
+	}
+	return (cleanup_graphics(&data->img, status));
 }
