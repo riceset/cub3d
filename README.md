@@ -2,6 +2,11 @@
 
 <p align="center"><b><i>A textured raycasting renderer in C, built with MiniLibX.</i></b></p>
 
+<p align="center"><img src="docs/assets/macos-raycast.png" alt="Actual textured first-person raycast and minimap" width="760"></p>
+
+*Actual raycast framebuffer exported by the native macOS implementation in [PR #27](https://github.com/riceset/cub3d/pull/27).*
+
+
 ## Overview
 
 This 42 team project explores how a two-dimensional map can be rendered from a first-person perspective. It implements raycasting, textured walls, a minimap, player movement and collision detection, and validation of the map configuration.
