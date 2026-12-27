@@ -16,7 +16,7 @@ t_data	*init_data(char **argv)
 {
 	t_data	*data;
 
-	data = (t_data *)malloc(sizeof(t_data));
+	data = (t_data *)calloc(1, sizeof(t_data));
 	if (!data)
 		ft_exit("Memory allocation failed", data);
 	data->colors.floor_color = get_map_colors(argv[1], data, FLOOR);

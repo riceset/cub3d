@@ -11,20 +11,21 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
+#include <stdint.h>
 
 int	bytes_to_int(unsigned char *bytes, int num_bytes)
 {
 	int	i;
-	int	res;
+	uint32_t	res;
 
 	i = 0;
 	res = 0;
 	while (i < num_bytes)
 	{
-		res |= bytes[i] << (8 * i);
+		res |= (uint32_t)bytes[i] << (8 * i);
 		i++;
 	}
-	return (res);
+	return ((int32_t)res);
 }
 
 void	read_bmp_header(int fd, int *width, int *height, int *has_alpha)

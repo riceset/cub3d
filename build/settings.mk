@@ -3,7 +3,7 @@ NAME = cub3D
 SRC_DIR = sources
 OBJ_DIR = objects
 
-MLX_DIR = ./libraries/mlx
+MLX_DIR = ./libraries/mlx-macos
 GNL_DIR = ./libraries/get_next_line
 FT_PRINTF_DIR = ./libraries/ft_printf
 LIBFT_DIR = ./libraries/libft

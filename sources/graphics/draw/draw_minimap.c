@@ -49,6 +49,4 @@ void	draw_minimap(t_data *data, t_mlx img)
 		}
 		p.y++;
 	}
-	mlx_put_image_to_window(data->img.mlx, data->img.mlx_win, data->img.img, 0,
-		0);
 }

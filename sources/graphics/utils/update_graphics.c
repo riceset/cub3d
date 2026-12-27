@@ -14,10 +14,12 @@
 
 void	update_graphics(t_data *data)
 {
-	mlx_destroy_image(data->img.mlx, data->img.img);
-	data->img.img = mlx_new_image(data->img.mlx, WIDTH, HEIGHT);
-	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,
-			&data->img.line_length, &data->img.endian);
 	render_wall(data, &data->img);
 	draw_minimap(data, data->img);
+	if (mlx_put_image_to_window(data->img.mlx, data->img.mlx_win,
+			data->img.img, 0, 0) != SUCCESS)
+	{
+		fprintf(stderr, "Unable to display frame.\n");
+		mlx_loop_end(data->img.mlx);
+	}
 }

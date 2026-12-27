@@ -2,6 +2,10 @@
 
 <p align="center"><b><i>A textured raycasting renderer in C, built with MiniLibX.</i></b></p>
 
+<p align="center"><img src="docs/assets/macos-raycast.png" width="100%" alt="Raycast scene with textured leaf walls, colored floor and ceiling, and minimap"></p>
+
+Frame captured directly from the C renderer on Apple Silicon macOS using the included PNG export mode.
+
 ## Overview
 
 This 42 team project explores how a two-dimensional map can be rendered from a first-person perspective. It implements raycasting, textured walls, a minimap, player movement and collision detection, and validation of the map configuration.
@@ -19,7 +23,7 @@ flowchart LR
 
 ## Build and run
 
-The included MiniLibX uses macOS AppKit and OpenGL. Install the Xcode command-line tools, then build from the repository root.
+The macOS build uses a small MiniLibX-compatible backend written in Objective-C with AppKit, CoreGraphics and ImageIO. No X11, XQuartz or OpenGL is needed. Install the Xcode command-line tools (`xcode-select --install`), then build from the repository root.
 
 ```sh
 git clone https://github.com/riceset/cub3d.git
@@ -51,7 +55,15 @@ C 221,160,221
 
 The player starts at a directional marker in the grid. The implementation validates map boundaries and texture/color definitions before rendering.
 
-> [!NOTE]
-> The project uses legacy OpenGL via MiniLibX. If the program builds but the renderer does not initialize, check OpenGL compatibility on your macOS version.
+## Render without opening a window
+
+The same framebuffer presented in the macOS window can be exported directly to PNG; this is useful for testing and documentation on headless machines.
+
+```sh
+MLX_SCREENSHOT=scene.png ./cub3D map/map.cub
+sh tests/macos-smoke.sh
+```
+
+The original bundled MiniLibX is kept under `libraries/mlx/` for reference. The new backend implements only the image and input functions used by this project.
 
 Built as a team project at 42 Tokyo. See the [contributors](https://github.com/riceset/cub3d/graphs/contributors).

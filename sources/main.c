@@ -16,13 +16,16 @@ int	main(int argc, char **argv)
 {
 	t_data	*data;
 
-	(void)data;
+	int		status;
+
 	if (argc == 2)
 	{
 		if (extension_check(argv[1]) == ERROR)
 			ft_exit("File extension must be .cub", NULL);
 		data = init_data(argv);
-		start_game(data);
+		status = start_game(data);
+		free_data(data);
+		return (status);
 	}
 	else
 		ft_exit("Error: Invalid command line arguments. \n \
